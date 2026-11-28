@@ -159,9 +159,9 @@ footer[id] {
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--amber-deep);
   margin-bottom: 18px;
@@ -192,13 +192,13 @@ footer[id] {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 15px 23px;
+  padding: 15px 24px;
   min-height: 49px;
   border-radius: 3px;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -241,7 +241,7 @@ footer[id] {
   border-bottom: 1px solid currentColor;
   background: transparent;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 500;
   color: var(--espresso);
   text-decoration: none;
@@ -295,7 +295,7 @@ footer[id] {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -306,9 +306,9 @@ footer[id] {
   align-items: center;
   min-height: 44px;
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--espresso);
@@ -325,13 +325,13 @@ footer[id] {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 12px 19px;
+  padding: 12px 20px;
   border-radius: 3px;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  background-color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.04em;
+  background-color: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(45, 32, 19, 0.28);
   color: var(--espresso);
   cursor: pointer;
@@ -378,9 +378,9 @@ footer[id] {
   display: flex;
   align-items: center;
   min-height: 46px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid var(--line);
@@ -388,10 +388,10 @@ footer[id] {
 
 @media (max-width: 1150px) {
   .header-nav {
-    gap: 22px;
+    gap: 20px;
   }
   .header-nav a {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -455,7 +455,7 @@ footer[id] {
 }
 
 .hero-copy .eyebrow {
-  font-size: 10px;
+  font-size: 13px;
   margin-bottom: 20px;
 }
 
@@ -468,10 +468,10 @@ footer[id] {
 }
 
 .hero-desc {
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.55;
   color: var(--ink-soft);
-  max-width: 470px;
+  max-width: 490px;
   margin-bottom: 30px;
 }
 
@@ -484,7 +484,7 @@ footer[id] {
 }
 
 .hero-micro {
-  font-size: 12px;
+  font-size: 14.5px;
   color: var(--ink-soft);
   margin-bottom: 0;
 }
@@ -493,9 +493,9 @@ footer[id] {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--espresso);
@@ -569,7 +569,7 @@ footer[id] {
   justify-content: center;
   gap: 10px;
   padding: 29px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--espresso);
   border-right: 1px solid rgba(45, 32, 19, 0.15);
@@ -587,7 +587,7 @@ footer[id] {
 @media (max-width: 1150px) {
   .reassurance-item {
     padding: 24px 10px;
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 
@@ -637,7 +637,7 @@ footer[id] {
 }
 
 .services-intro p {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.65;
   color: var(--ink-soft);
   margin-bottom: 24px;
@@ -702,7 +702,7 @@ footer[id] {
   padding: 10px 13px;
   background-color: rgba(45, 32, 19, 0.92);
   color: var(--white);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 500;
   opacity: 0;
   transform: translateY(6px);
@@ -720,19 +720,19 @@ footer[id] {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .service-card__head h3 {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
 .service-card__desc {
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1.5;
   color: var(--ink-soft);
   margin-bottom: 14px;
@@ -742,9 +742,9 @@ footer[id] {
   width: 100%;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -758,7 +758,7 @@ footer[id] {
     gap: 28px 19px;
   }
   .service-card__head h3 {
-    font-size: 14px;
+    font-size: 17px;
   }
 }
 
@@ -839,11 +839,11 @@ footer[id] {
 .feature-top {
   position: relative;
   z-index: 2;
-  font-size: 9px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .feature-bottom {
@@ -865,8 +865,8 @@ footer[id] {
 }
 
 .feature-bottom p {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 0;
 }
 
@@ -945,8 +945,8 @@ footer[id] {
 }
 
 .team-copy__lead {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 16px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
   line-height: 1.65;
   max-width: 460px;
   margin-bottom: 30px;
@@ -982,14 +982,14 @@ footer[id] {
 .team-row-btn strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 18.5px;
   font-weight: 500;
 }
 
 .team-row-btn span {
   display: block;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .team-values {
@@ -1005,8 +1005,8 @@ footer[id] {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .team-values svg {
@@ -1047,8 +1047,8 @@ footer[id] {
   background-color: var(--honey);
   color: var(--espresso);
   font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15.5px;
+  font-weight: 600;
   transform: rotate(-5deg);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
@@ -1056,11 +1056,11 @@ footer[id] {
 .team-caption {
   margin-top: 28px;
   text-align: center;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 @media (max-width: 680px) {
@@ -1105,15 +1105,15 @@ footer[id] {
 }
 
 .new-patients-intro p {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.65;
   color: var(--ink-soft);
   margin-bottom: 22px;
 }
 
 .new-patients-signoff {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15.5px;
+  font-weight: 600;
   color: var(--espresso);
 }
 
@@ -1149,9 +1149,9 @@ footer[id] {
 }
 
 .welcome-offer__eyebrow {
-  font-size: 9px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--amber-deep);
   padding-bottom: 16px;
@@ -1178,7 +1178,7 @@ footer[id] {
 }
 
 .welcome-offer__sub {
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   margin-bottom: 14px;
 }
@@ -1188,21 +1188,22 @@ footer[id] {
   padding: 0;
   margin: 0 0 22px;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .welcome-checks li {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 14px;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
 .welcome-checks svg {
   color: var(--amber-deep);
   flex-shrink: 0;
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .modality-pills {
@@ -1213,12 +1214,12 @@ footer[id] {
 }
 
 .modality-pill-btn {
-  padding: 5px 10px;
-  min-height: 34px;
+  padding: 6px 12px;
+  min-height: 36px;
   border-radius: 3px;
   border: 1px solid rgba(45, 32, 19, 0.22);
-  background: rgba(255, 255, 255, 0.65);
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1234,24 +1235,25 @@ footer[id] {
   padding: 0;
   margin: 0 0 20px;
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 .modality-list li {
-  padding: 8px 10px;
-  background-color: rgba(255, 255, 255, 0.72);
+  padding: 10px 12px;
+  background-color: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(45, 32, 19, 0.12);
 }
 
 .modality-list strong {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .modality-list span {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
@@ -1296,7 +1298,7 @@ footer[id] {
 
 .insurance-copy p {
   color: var(--ink-soft);
-  font-size: 16px;
+  font-size: 17px;
   margin-bottom: 18px;
 }
 
@@ -1304,7 +1306,7 @@ footer[id] {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   margin-bottom: 26px;
 }
@@ -1326,7 +1328,7 @@ footer[id] {
   list-style: none;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 400;
 }
 
@@ -1341,14 +1343,14 @@ footer[id] {
 }
 
 .accordion-code {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--amber-deep);
 }
 
 .accordion-plus {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 300;
   line-height: 1;
   transition: transform 0.2s ease;
@@ -1359,8 +1361,8 @@ footer[id] {
 }
 
 .accordion-body {
-  padding: 0 0 22px 34px;
-  font-size: 15px;
+  padding: 0 0 22px 36px;
+  font-size: 16px;
   color: var(--ink-soft);
   line-height: 1.65;
 }
@@ -1422,9 +1424,9 @@ footer[id] {
 .review-headline-note {
   display: block;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--amber-deep);
   margin-bottom: 10px;
@@ -1441,11 +1443,12 @@ footer[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background-color: var(--honey);
   font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
   color: var(--espresso);
 }
@@ -1456,12 +1459,12 @@ footer[id] {
 
 .review-author-text strong {
   display: block;
-  font-size: 15px;
+  font-size: 16.5px;
 }
 
 .review-author-text span {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-soft);
 }
 
@@ -1511,7 +1514,7 @@ footer[id] {
 }
 
 .review-disclaimer {
-  font-size: 11px;
+  font-size: 13.5px;
   color: var(--ink-soft);
   margin-bottom: 0;
 }
@@ -1556,8 +1559,8 @@ footer[id] {
 }
 
 .visit-faq-intro p {
-  max-width: 270px;
-  font-size: 15px;
+  max-width: 320px;
+  font-size: 16.5px;
   color: var(--ink-soft);
   margin-bottom: 22px;
 }
@@ -1613,8 +1616,8 @@ footer[id] {
 
 .visit-cta-meta {
   margin-top: 22px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* Direct Booking & Belleville Clinic Map Section */
@@ -1670,14 +1673,14 @@ footer[id] {
 
 .field label,
 .field-legend {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--espresso);
 }
 
 .hint {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--ink-soft);
 }
 
@@ -1742,7 +1745,7 @@ footer[id] {
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -1785,7 +1788,7 @@ footer[id] {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .contact-icon {
@@ -1890,9 +1893,9 @@ dialog.editorial-dialog::backdrop {
 }
 
 .dialog-tags li {
-  padding: 4px 10px;
+  padding: 5px 12px;
   background-color: var(--honey);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -1927,9 +1930,9 @@ dialog.editorial-dialog::backdrop {
 .site-footer h2,
 .site-footer h3 {
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--honey);
   margin-bottom: 18px;
@@ -1937,16 +1940,16 @@ dialog.editorial-dialog::backdrop {
 
 .footer-brand-name {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 500;
   color: var(--white);
   margin-bottom: 8px;
 }
 
 .footer-tagline {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 15px;
-  max-width: 260px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  max-width: 280px;
   margin-bottom: 0;
 }
 
@@ -1960,8 +1963,8 @@ dialog.editorial-dialog::backdrop {
 
 .footer-links a,
 .footer-links li {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
 }
 
@@ -1979,8 +1982,8 @@ dialog.editorial-dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.56);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .footer-bottom-links {
