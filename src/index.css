@@ -262,12 +262,17 @@ footer[id] {
   left: 0;
   right: 0;
   z-index: 30;
-  background-color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(254, 249, 242, 0.88) 0%,
+    rgba(254, 249, 242, 0.56) 72%,
+    rgba(254, 249, 242, 0) 100%
+  );
   transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .site-header.solid {
-  background-color: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 rgba(45, 32, 19, 0.1);
 }
@@ -277,7 +282,7 @@ footer[id] {
   align-items: center;
   justify-content: space-between;
   gap: 26px;
-  height: 95px;
+  height: 100px;
 }
 
 .brand-link {
@@ -288,8 +293,17 @@ footer[id] {
 }
 
 .brand-logo {
-  height: 50px;
+  height: 68px;
   width: auto;
+}
+
+@media (max-width: 680px) {
+  .header-row {
+    height: 86px;
+  }
+  .brand-logo {
+    height: 58px;
+  }
 }
 
 .header-nav {
@@ -324,30 +338,35 @@ footer[id] {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 12px 20px;
+  min-height: 46px;
+  padding: 12px 22px;
   border-radius: 3px;
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(45, 32, 19, 0.28);
+  text-decoration: none;
+  background-color: var(--amber);
+  border: 1px solid var(--amber);
   color: var(--espresso);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.site-header.solid .header-booking,
-.header-booking:hover {
+.header-booking:active {
+  transform: scale(0.98);
+}
+
+.site-header.solid .header-booking {
   background-color: var(--amber);
   border-color: var(--amber);
 }
 
+.header-booking:hover,
 .site-header.solid .header-booking:hover {
   background-color: var(--honey);
-  border-color: var(--honey);
+  border-color: var(--amber);
 }
 
 .mobile-menu-btn {
