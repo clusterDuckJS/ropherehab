@@ -1,67 +1,60 @@
-import { ArrowRight, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
-import { HERO_TRUST_BADGES } from '../data/clinicData';
+import { ArrowDown, ArrowRight, Calendar } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section id="home" className="hero-section">
-      <div className="container">
-        <div className="hero-card">
-          <div className="hero-content">
-            <span className="section-eyebrow">
-              <Sparkles size={14} aria-hidden="true" />
-              Belleville &amp; Quinte Physiotherapy
-            </span>
+    <section id="home" className="hero">
+      <img
+        src="./images/pain-management-care.jpg"
+        alt="Registered physiotherapist guiding a patient through an upper-limb mobility assessment"
+        className="hero-bg"
+        width={1920}
+        height={1280}
+        fetchPriority="high"
+        loading="eager"
+      />
+      <div className="hero-shade" aria-hidden="true" />
 
-            <h1>Discover Your Path to Recovery at Rophe Rehab</h1>
+      <div className="wide-rail hero-inner">
+        <div className="hero-copy">
+          <span className="eyebrow">
+            <span className="eyebrow-dot" aria-hidden="true" />
+            Belleville&apos;s Compassionate Physiotherapy
+          </span>
 
-            <p className="hero-lead">
-              Compassionate, one-on-one Belleville physiotherapy with over 25 years of combined
-              clinical experience. We treat individuals, not just injuries, to restore mobility and
-              build lifelong wellness.
-            </p>
+          <h1>
+            One-on-one care.
+            <br />
+            A stronger recovery.
+          </h1>
 
-            <ul className="trust-pills" aria-label="Clinic highlights">
-              {HERO_TRUST_BADGES.map((badge) => (
-                <li key={badge} className="trust-pill">
-                  <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>{badge}</span>
-                </li>
-              ))}
-            </ul>
+          <p className="hero-desc">
+            25+ years of combined clinical experience. A genuinely warm welcome. Good care for
+            every movement in your life.
+          </p>
 
-            <div className="hero-ctas">
-              <a href="#book-appointment" className="btn-pill btn-pill--primary">
-                <Calendar size={17} aria-hidden="true" />
-                <span>Book Appointment</span>
-              </a>
-              <a href="#services" className="btn-pill btn-pill--secondary">
-                <span>Explore 6 Core Services</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </div>
+          <div className="hero-actions">
+            <a href="#book-appointment" className="button button-primary">
+              <Calendar size={15} aria-hidden="true" />
+              <span>Book your first visit</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+
+            <a href="#people" className="text-link">
+              <span>Get to know us</span>
+            </a>
           </div>
 
-          <div className="hero-media">
-            <div className="hero-media__frame">
-              <img
-                src="./images/shoulder-physiotherapy-care.jpg"
-                alt="Registered physiotherapist performing a one-on-one shoulder mobility assessment"
-                width={1920}
-                height={1280}
-                fetchPriority="high"
-                loading="eager"
-              />
-            </div>
-
-            <div className="hero-media__caption">
-              <div>
-                <strong>One-on-One Registered Care</strong>
-                <span>2 Ontario-licensed physiotherapists • Direct billing</span>
-              </div>
-              <span className="modality-badge">Since 2009</span>
-            </div>
-          </div>
+          <p className="hero-micro">
+            New patients welcome. WSIB registered &amp; direct billing.
+          </p>
         </div>
+
+        <a href="#services" className="hero-scroll-btn">
+          <span>Care that feels different</span>
+          <span className="hero-scroll-circle" aria-hidden="true">
+            <ArrowDown size={15} />
+          </span>
+        </a>
       </div>
     </section>
   );

@@ -71,7 +71,6 @@ export function BookingAndLocationSection({
     event.preventDefault();
     setSubmitError(null);
 
-    // Silent drop if bot filled the hidden honeypot
     if (honeypot.trim().length > 0) {
       return;
     }
@@ -126,29 +125,29 @@ export function BookingAndLocationSection({
   );
 
   return (
-    <section id="book-appointment" className="section-pad">
-      <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Booking &amp; Location</span>
-          <h2>Request Your Belleville Physiotherapy Appointment</h2>
-          <p>
-            Select your service and preferred morning or evening window. Our clinic team will
-            confirm your one-on-one visit promptly.
-          </p>
-        </div>
-
-        <div className="booking-split">
-          {/* Left Column: Accessible Appointment Request Form */}
+    <section id="book-appointment" className="location-section">
+      <div className="wide-rail">
+        <div className="location-split">
           <div className="booking-card">
-            <h3 id={headingId} style={{ fontSize: '1.35rem', marginBottom: '0.35rem' }}>
-              Appointment Request Form
-            </h3>
-            <p className="hint" style={{ marginBottom: '1.25rem' }}>
+            <span className="eyebrow" style={{ marginBottom: '10px' }}>
+              Schedule Online
+            </span>
+            <h2
+              id={headingId}
+              style={{
+                fontSize: 'clamp(28px, 3vw, 38px)',
+                fontWeight: 300,
+                lineHeight: 1.15,
+                marginBottom: '6px',
+              }}
+            >
+              Request Your Visit
+            </h2>
+            <p className="hint" style={{ marginBottom: '20px' }}>
               Fields marked with <span aria-hidden="true">*</span>
               <span className="visually-hidden">an asterisk</span> are required.
             </p>
 
-            {/* Single centralized polite live-region announcer for validation feedback */}
             <div ref={announcerRef} aria-live="polite" className="visually-hidden" />
 
             <form
@@ -159,7 +158,6 @@ export function BookingAndLocationSection({
               noValidate
               onSubmit={handleSubmit}
             >
-              {/* Accessible Honeypot (hidden from keyboard & assistive tech) */}
               <div className="visually-hidden" aria-hidden="true">
                 <label htmlFor={honeypotId}>Leave this field blank</label>
                 <input
@@ -192,7 +190,7 @@ export function BookingAndLocationSection({
                 />
                 <div id={nameErrorId} className="error-msg">
                   <span role="img" aria-label="Error">
-                    <AlertCircle size={15} aria-hidden="true" />
+                    <AlertCircle size={14} aria-hidden="true" />
                   </span>
                   <span>Please enter your full name (at least 2 characters).</span>
                 </div>
@@ -222,7 +220,7 @@ export function BookingAndLocationSection({
                   />
                   <div id={phoneErrorId} className="error-msg">
                     <span role="img" aria-label="Error">
-                      <AlertCircle size={15} aria-hidden="true" />
+                      <AlertCircle size={14} aria-hidden="true" />
                     </span>
                     <span>Enter a valid phone number (at least 7 digits).</span>
                   </div>
@@ -253,7 +251,7 @@ export function BookingAndLocationSection({
                   />
                   <div id={emailErrorId} className="error-msg">
                     <span role="img" aria-label="Error">
-                      <AlertCircle size={15} aria-hidden="true" />
+                      <AlertCircle size={14} aria-hidden="true" />
                     </span>
                     <span>Enter an email address in the format you@example.com.</span>
                   </div>
@@ -309,7 +307,7 @@ export function BookingAndLocationSection({
                 />
               </div>
 
-              <div style={{ marginBottom: '1.25rem' }}>
+              <div style={{ marginBottom: '18px' }}>
                 <label htmlFor={wsibId} className="checkbox-option">
                   <input
                     id={wsibId}
@@ -318,17 +316,17 @@ export function BookingAndLocationSection({
                     checked={wsibOrInsurance}
                     onChange={(e) => setWsibOrInsurance(e.target.checked)}
                   />
-                  <span>I will be using WSIB or Direct Extended Health Insurance billing</span>
+                  <span>Using WSIB or Direct Extended Health Insurance billing</span>
                 </label>
               </div>
 
               <button
                 type="submit"
-                className="btn-pill btn-pill--primary"
+                className="button button-primary"
                 disabled={isSubmitting}
                 style={{ width: '100%' }}
               >
-                <CalendarCheck size={18} aria-hidden="true" />
+                <CalendarCheck size={16} aria-hidden="true" />
                 <span>{isSubmitting ? 'Submitting Request...' : 'Request Appointment'}</span>
               </button>
 
@@ -354,7 +352,7 @@ export function BookingAndLocationSection({
                   ) : (
                     <span>
                       Direct online database storage is ready for Supabase connection. To send
-                      your details right away from this static site, you can{' '}
+                      your details right away, you can{' '}
                       <a href={`mailto:${CLINIC_INFO.email}?subject=${mailtoSubject}&body=${mailtoBody}`}>
                         email {CLINIC_INFO.email}
                       </a>{' '}
@@ -365,7 +363,7 @@ export function BookingAndLocationSection({
               )}
 
               {!isSupabaseConfigured && !submission && (
-                <p className="hint" style={{ marginTop: '0.85rem', marginBottom: 0 }}>
+                <p className="hint" style={{ marginTop: '12px', marginBottom: 0 }}>
                   Prefer to book by phone? Call{' '}
                   <a href={CLINIC_INFO.phoneHref}>
                     <strong>{CLINIC_INFO.phoneDisplay}</strong>
@@ -376,20 +374,21 @@ export function BookingAndLocationSection({
             </form>
           </div>
 
-          {/* Right Column: Clinic Location, Direct Phone/Fax & Map */}
           <aside className="location-card" aria-label="Clinic location and contact details">
-            <h3 style={{ fontSize: '1.35rem', marginBottom: '0.4rem' }}>
+            <span className="eyebrow" style={{ marginBottom: '10px' }}>
+              Come Say Hello
+            </span>
+            <h3 style={{ fontSize: '26px', fontWeight: 400, marginBottom: '8px' }}>
               Visit Our Belleville Clinic
             </h3>
-            <p style={{ color: 'var(--color-espresso-muted)', marginBottom: '1rem' }}>
-              Conveniently located on Maitland Drive with accessible ground-floor entry and
-              dedicated patient parking.
+            <p style={{ color: 'var(--ink-soft)', fontSize: '15px', marginBottom: '14px' }}>
+              Ground-floor access on Maitland Drive with dedicated patient parking.
             </p>
 
             <ul className="contact-list">
               <li>
                 <span className="contact-icon" aria-hidden="true">
-                  <MapPin size={18} />
+                  <MapPin size={16} />
                 </span>
                 <div>
                   <strong>Address</strong>
@@ -407,7 +406,7 @@ export function BookingAndLocationSection({
 
               <li>
                 <span className="contact-icon" aria-hidden="true">
-                  <Phone size={18} />
+                  <Phone size={16} />
                 </span>
                 <div>
                   <strong>Telephone</strong>
@@ -419,7 +418,7 @@ export function BookingAndLocationSection({
 
               <li>
                 <span className="contact-icon" aria-hidden="true">
-                  <Printer size={18} />
+                  <Printer size={16} />
                 </span>
                 <div>
                   <strong>Fax (Referrals &amp; WSIB)</strong>
@@ -429,7 +428,7 @@ export function BookingAndLocationSection({
 
               <li>
                 <span className="contact-icon" aria-hidden="true">
-                  <Mail size={18} />
+                  <Mail size={16} />
                 </span>
                 <div>
                   <strong>Email</strong>
@@ -441,10 +440,10 @@ export function BookingAndLocationSection({
 
               <li>
                 <span className="contact-icon" aria-hidden="true">
-                  <Clock size={18} />
+                  <Clock size={16} />
                 </span>
                 <div>
-                  <strong>Appointment Hours</strong>
+                  <strong>Hours</strong>
                   <div>{CLINIC_INFO.hoursSummary}</div>
                 </div>
               </li>
@@ -455,22 +454,22 @@ export function BookingAndLocationSection({
                 src={CLINIC_INFO.mapsEmbedUrl}
                 title="Map showing Rophe Rehab at 415 Maitland Drive, Unit 3, Belleville, ON"
                 width={600}
-                height={250}
+                height={235}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
 
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: '14px' }}>
               <a
                 href={CLINIC_INFO.mapsQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill btn-pill--secondary"
+                className="button button-outline-dark"
                 style={{ width: '100%' }}
               >
                 <span>Open Directions in Google Maps</span>
-                <ExternalLink size={16} aria-hidden="true" />
+                <ExternalLink size={14} aria-hidden="true" />
               </a>
             </div>
           </aside>

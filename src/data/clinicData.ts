@@ -19,15 +19,20 @@ export interface RehabPillar {
   number: string;
   title: string;
   description: string;
-  highlights: string[];
-  headerTone: 'honey' | 'ivory';
+  longDescription: string;
+  tags: string[];
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 export interface CareProcessStep {
   step: number;
   title: string;
   summary: string;
-  detail: string;
 }
 
 export type ModalityCategory =
@@ -41,19 +46,18 @@ export interface TherapeuticModality {
   name: string;
   category: Exclude<ModalityCategory, 'All'>;
   description: string;
-  tone: 'honey' | 'taupe';
 }
 
-export interface CredentialItem {
-  id: string;
-  title: string;
-  detail: string;
+export interface AccordionItem {
+  code: string;
+  question: string;
+  answer: string;
 }
 
 export interface PatientReview {
   id: string;
+  initial: string;
   patientName: string;
-  therapistName?: string;
   headline: string;
   quote: string;
   rating: number;
@@ -78,66 +82,96 @@ export const CLINIC_INFO: ClinicInfo = {
     'https://www.google.com/maps?q=415+Maitland+Drive,+Unit+3,+Belleville,+ON+K8N+0N4&output=embed',
 };
 
-export const HERO_TRUST_BADGES: string[] = [
-  'Serving Quinte Since 2009',
-  'WSIB Registered & Direct Billing',
-  'Morning & Evening Hours',
-];
-
 export const REHAB_PILLARS: RehabPillar[] = [
   {
     id: 'injury-rehabilitation',
-    number: '1',
+    number: '01',
     title: 'Injury Rehabilitation',
-    description:
-      'Workplace, sports, and daily injury recovery programs restoring full mobility.',
-    highlights: ['WSIB workplace injuries', 'Sports & sprain recovery', 'Return-to-work conditioning'],
-    headerTone: 'honey',
+    description: 'Workplace, sports, and daily injury recovery restoring full mobility.',
+    longDescription:
+      'Focused, one-on-one rehabilitation for WSIB workplace injuries, athletic sprains, and everyday strains—building strength safely back to full activity.',
+    tags: ['WSIB Injuries', 'Sports Sprains', 'Return-to-Work'],
+    image: {
+      src: './images/injury-rehab-sports.jpg',
+      alt: 'Physiotherapist assessing an athlete knee injury on the field',
+      width: 1800,
+      height: 1334,
+    },
   },
   {
     id: 'pain-management',
-    number: '2',
+    number: '02',
     title: 'Pain Management',
-    description:
-      'Targeted acute and chronic musculoskeletal pain relief plans.',
-    highlights: ['Back, neck & joint care', 'Evidence-based pain relief', 'Root-cause assessment'],
-    headerTone: 'ivory',
+    description: 'Targeted acute and chronic musculoskeletal pain relief plans.',
+    longDescription:
+      'Root-cause clinical assessment paired with McKenzie manual therapy, Gunn IMS / dry needling, and gentle modalities to relieve stubborn neck, back, and joint pain.',
+    tags: ['Back & Neck', 'Gunn IMS', 'Manual Relief'],
+    image: {
+      src: './images/pain-management-care.jpg',
+      alt: 'Clinician performing hands-on elbow and shoulder range-of-motion assessment',
+      width: 1920,
+      height: 1280,
+    },
   },
   {
     id: 'neurological-care',
-    number: '3',
+    number: '03',
     title: 'Neurological Care',
-    description:
-      'Specialized functional mobility, balance, and neurological support.',
-    highlights: ['Gait & functional retraining', 'Neuromuscular coordination', 'Tailored pacing plans'],
-    headerTone: 'honey',
+    description: 'Specialized functional mobility, balance, and neurological support.',
+    longDescription:
+      'Patient, milestone-driven neuromuscular retraining designed to improve gait confidence, coordination, and independence in daily routines.',
+    tags: ['Gait Retraining', 'Mobility Pacing', 'Functional Care'],
+    image: {
+      src: './images/active-recovery-seniors.jpg',
+      alt: 'Smiling older couple walking outdoors with steady confidence',
+      width: 1920,
+      height: 1277,
+    },
   },
   {
     id: 'post-surgical-rehab',
-    number: '4',
+    number: '04',
     title: 'Post-Surgical Rehab',
-    description:
-      'Structured post-operative strength and range-of-motion restoration.',
-    highlights: ['Joint replacement protocols', 'Tendon & ligament rebuild', 'Milestone tracking'],
-    headerTone: 'ivory',
+    description: 'Structured post-operative strength and range-of-motion restoration.',
+    longDescription:
+      'Coordinated post-operative protocols for joint replacements, ligament reconstructions, and spinal procedures—progressing at your tissue healing pace.',
+    tags: ['Joint Replacement', 'Tendon Rebuild', 'ROM Milestones'],
+    image: {
+      src: './images/post-surgical-recovery.jpg',
+      alt: 'Smiling swimmer returning to active movement in a pool',
+      width: 1920,
+      height: 1280,
+    },
   },
   {
     id: 'balance-vestibular',
-    number: '5',
+    number: '05',
     title: 'Balance & Vestibular',
-    description:
-      'Dizziness, vertigo, equilibrium stability, and fall prevention care.',
-    highlights: ['Vertigo & BPPV relief', 'Gaze & balance retraining', 'Senior fall prevention'],
-    headerTone: 'ivory',
+    description: 'Dizziness, vertigo, equilibrium stability, and fall prevention care.',
+    longDescription:
+      'Targeted vestibular maneuvers for BPPV and vertigo, gaze-stabilization exercises, and progressive balance conditioning to reduce fall risk.',
+    tags: ['Vertigo / BPPV', 'Equilibrium', 'Fall Prevention'],
+    image: {
+      src: './images/active-cycling-wellness.jpg',
+      alt: 'Active older adults cycling comfortably along an autumn path',
+      width: 1920,
+      height: 1281,
+    },
   },
   {
     id: 'pelvic-health',
-    number: '6',
+    number: '06',
     title: 'Male & Female Pelvic Health',
-    description:
-      'Private, compassionate pelvic floor physiotherapy for all genders.',
-    highlights: ['Discreet one-on-one rooms', 'Core & pelvic stability', 'Pre/post-natal & pelvic pain'],
-    headerTone: 'honey',
+    description: 'Private, compassionate pelvic floor physiotherapy for all genders.',
+    longDescription:
+      'Discreet, one-on-one pelvic floor rehabilitation in private treatment rooms—supporting core stability, continence, pre/post-natal recovery, and pelvic pain relief.',
+    tags: ['Private Suites', 'All Genders', 'Core Stability'],
+    image: {
+      src: './images/pelvic-health-care.jpg',
+      alt: 'Calm, confident woman standing against a clean neutral studio wall',
+      width: 1920,
+      height: 1280,
+    },
   },
 ];
 
@@ -145,23 +179,17 @@ export const CARE_PROCESS_STEPS: CareProcessStep[] = [
   {
     step: 1,
     title: 'Personalized Assessments & Re-examination',
-    summary: 'Unhurried one-on-one evaluation of how you move, feel, and live.',
-    detail:
-      'We take time to listen to your health history, pinpoint the root cause of discomfort, and continuously re-examine progress at key checkpoints.',
+    summary: 'Unhurried evaluation of your movement and history with ongoing progress checks.',
   },
   {
     step: 2,
     title: 'Pain Relief Strategies',
-    summary: 'Targeted manual therapy, dry needling, and gentle modalities.',
-    detail:
-      'Your physiotherapist pairs hands-on techniques with evidence-based modalities to calm irritation and restore comfortable range of motion.',
+    summary: 'Targeted manual therapy, dry needling, and soothing modalities tailored to you.',
   },
   {
     step: 3,
     title: 'Preventive Care & Discharge Planning',
-    summary: 'Sustainable strength, ergonomics, and lifelong self-management.',
-    detail:
-      'Before discharge, you leave with a clear, monitored home program and practical ergonomic habits so your recovery lasts long-term.',
+    summary: 'Monitored home exercises and ergonomics so your recovery lasts long-term.',
   },
 ];
 
@@ -170,135 +198,141 @@ export const THERAPEUTIC_MODALITIES: TherapeuticModality[] = [
     id: 'education-exercise',
     name: 'Education & Exercise Prescription',
     category: 'Exercise & Posture',
-    description:
-      'Clear biomechanical coaching paired with progressive exercises tailored to your daily routine and recovery pace.',
-    tone: 'honey',
+    description: 'Progressive movements matched to your daily pace.',
   },
   {
     id: 'monitored-home-programs',
     name: 'Monitored Home Programs',
     category: 'Exercise & Posture',
-    description:
-      'Guided at-home movement plans regularly reviewed and adapted during your follow-up clinic visits.',
-    tone: 'taupe',
+    description: 'Guided at-home routines reviewed every visit.',
   },
   {
     id: 'postural-ergonomics',
     name: 'Postural & Ergonomics Training',
     category: 'Exercise & Posture',
-    description:
-      'Practical workstation, lifting, and posture adjustments that reduce recurring strain at work and home.',
-    tone: 'taupe',
+    description: 'Workstation and lifting habits that prevent strain.',
   },
   {
     id: 'rom-strengthening',
     name: 'ROM / Strengthening / Proprioception',
     category: 'Exercise & Posture',
-    description:
-      'Restores joint range of motion, muscular endurance, and joint-position stability after injury or surgery.',
-    tone: 'honey',
+    description: 'Restores joint motion, strength, and stability.',
   },
   {
     id: 'electro-thermal',
     name: 'IFC, TENS, Laser, Ultrasound, Heat/Cold',
     category: 'Electro & Bracing',
-    description:
-      'Non-invasive therapeutic modalities to ease acute inflammation, support tissue healing, and modulate pain.',
-    tone: 'honey',
+    description: 'Soothing modalities to calm inflammation and pain.',
   },
   {
     id: 'gunn-ims',
     name: 'Gunn IMS / Dry Needling',
     category: 'Manual & Needling',
-    description:
-      'Precision intramuscular stimulation targeting stubborn myofascial trigger points and neuropathic muscle tension.',
-    tone: 'taupe',
+    description: 'Releases deep myofascial trigger points and tension.',
   },
   {
     id: 'kinesio-taping',
     name: 'Kinesio Taping',
     category: 'Electro & Bracing',
-    description:
-      'Supportive elastic taping that assists joint alignment, reduces swelling, and promotes confident movement.',
-    tone: 'taupe',
+    description: 'Supportive taping reducing swelling during movement.',
   },
   {
     id: 'mckenzie-manual',
     name: 'McKenzie Manual Therapy',
     category: 'Manual & Needling',
-    description:
-      'Evidence-backed mechanical diagnosis and directional spine/extremity therapy for lasting disc and joint relief.',
-    tone: 'honey',
+    description: 'Directional spine and joint therapy for disc relief.',
   },
   {
     id: 'graston-myofascial',
     name: 'Graston & Myofascial Release',
     category: 'Manual & Needling',
-    description:
-      'Instrument-assisted and hands-on soft-tissue mobilization to break up adhesions and restore smooth gliding.',
-    tone: 'honey',
+    description: 'Soft-tissue mobilization restoring smooth tissue glide.',
   },
   {
     id: 'custom-braces',
     name: 'Custom Braces & Lumbar Supports',
     category: 'Electro & Bracing',
-    description:
-      'Individually fitted orthopedic braces and lumbar supports designed to stabilize healing joints during activity.',
-    tone: 'taupe',
+    description: 'Fitted orthopedic supports stabilizing healing joints.',
   },
 ];
 
-export const CLINIC_CREDENTIALS: CredentialItem[] = [
+export const BILLING_ACCORDIONS: AccordionItem[] = [
   {
-    id: 'ontario-licensed',
-    title: '2 Ontario-Licensed Physiotherapists',
-    detail: 'Registered physiotherapists in good standing with over 25 years of combined clinical experience.',
+    code: '01',
+    question: 'Do you offer direct insurance billing?',
+    answer:
+      'Yes. Rophe Rehab provides direct billing to most major extended health insurance providers so you spend less time managing paperwork and out-of-pocket claims.',
   },
   {
-    id: 'wsib-electronic',
-    title: 'WSIB Electronic Submissions',
-    detail: 'Registered WSIB clinic providing direct electronic report submissions for workplace injuries.',
+    code: '02',
+    question: 'Are you registered with WSIB?',
+    answer:
+      'Yes. We are a WSIB-registered clinic in Belleville and handle direct electronic WSIB report submissions for workplace injuries.',
   },
   {
-    id: 'direct-billing',
-    title: 'Direct Insurance Billing',
-    detail: 'Seamless direct billing to major extended health insurers so you can focus on recovery.',
+    code: '03',
+    question: 'Who provides treatment at Rophe Rehab?',
+    answer:
+      'All care is delivered one-on-one by our 2 Ontario-licensed registered physiotherapists in good standing, bringing over 25 years of combined clinical experience.',
+  },
+];
+
+export const VISIT_FAQS: AccordionItem[] = [
+  {
+    code: '01',
+    question: 'Do I need a doctor’s referral for physiotherapy?',
+    answer:
+      'No physician referral is required to book an assessment with a registered physiotherapist in Ontario, though some extended health insurers ask for one for reimbursement.',
   },
   {
-    id: 'flexible-hours',
-    title: 'Morning & Evening Appointments',
-    detail: 'By-appointment morning and evening hours designed to fit work and family schedules.',
+    code: '02',
+    question: 'What hours are available for appointments?',
+    answer:
+      'We offer flexible by-appointment morning and evening hours so you can schedule physiotherapy around work, school, and family commitments.',
+  },
+  {
+    code: '03',
+    question: 'What should I bring or wear to my first visit?',
+    answer:
+      'Please wear comfortable, loose-fitting clothing that allows easy movement of the area being assessed, along with any extended health insurance or WSIB claim details.',
+  },
+  {
+    code: '04',
+    question: 'Where are you located and is parking available?',
+    answer:
+      'We are located at 415 Maitland Drive, Unit 3, Belleville, ON K8N 0N4 with ground-floor access and free patient parking right outside the clinic.',
   },
 ];
 
 export const PATIENT_REVIEWS: PatientReview[] = [
   {
     id: 'sambhu-s',
+    initial: 'S',
     patientName: 'Sambhu S.',
-    therapistName: 'John Joy',
     headline: '8-year hamstring & calf injury resolved in 5 visits',
     quote:
-      'After living with a persistent hamstring and calf injury for eight years, Therapist John Joy identified the underlying issue and helped resolve it in just five focused visits.',
+      'After living with a persistent hamstring and calf injury for eight years, Therapist John Joy found the root cause and resolved it in five focused visits.',
     rating: 5,
-    visitContext: 'Verified Patient Review • Therapist John Joy',
+    visitContext: 'Verified Patient • Therapist John Joy',
   },
   {
     id: 'mathew-e',
+    initial: 'M',
     patientName: 'Mathew E.',
-    therapistName: 'John Joy',
-    headline: 'Unhurried care & thoughtful follow-up calls',
+    headline: 'Unhurried care & personal follow-up calls',
     quote:
-      'John Joy provides genuinely unhurried, one-on-one care. Even the personal follow-up calls between sessions showed how invested the clinic is in my steady recovery.',
+      'John Joy provides genuinely unhurried, one-on-one sessions and even makes thoughtful follow-up calls between appointments to check how I am progressing.',
     rating: 5,
-    visitContext: 'Verified Patient Review • Therapist John Joy',
+    visitContext: 'Verified Patient • Therapist John Joy',
   },
   {
     id: 'vera-lamb-pressick',
+    initial: 'V',
     patientName: 'Vera Lamb Pressick',
     headline: 'Compassionate care that treats the whole person',
     quote:
-      'From the warm welcome at reception to attentive, personalized physiotherapy sessions, Rophe Rehab makes you feel heard, supported, and confident moving again.',
+      'From the warm welcome at reception to attentive, personalized physiotherapy, Rophe Rehab makes you feel heard, supported, and confident moving again.',
     rating: 5,
-    visitContext: 'Verified Belleville Patient Review',
+    visitContext: 'Verified Belleville Patient',
   },
 ];
