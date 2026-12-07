@@ -40,21 +40,14 @@ export function getSupabaseClient(): SupabaseClient | null {
 }
 
 /**
- * Submits an appointment request to Supabase when configured.
- * Falls back cleanly on static GitHub Pages deployments until Supabase env vars are added.
+ * Inserts an appointment request into Supabase when configured.
  */
-export async function submitAppointmentRequest(
+export async function insertAppointmentRequestToSupabase(
   payload: AppointmentRequestPayload
-): Promise<SubmissionResult> {
+): Promise<void> {
   const client = getSupabaseClient();
-  const submittedAt = new Date().toISOString();
-
   if (!client) {
-    return {
-      mode: 'static-fallback',
-      referenceId: `RR-${Date.now().toString(36).toUpperCase()}`,
-      submittedAt,
-    };
+    throw new Error('Supabase is not configured.');
   }
 
   const { error } = await client
@@ -74,10 +67,31 @@ export async function submitAppointmentRequest(
   if (error) {
     throw new Error(error.message || 'Unable to save appointment request.');
   }
+}
+
+/**
+ * Submits an appointment request to Supabase when configured.
+ * Falls back cleanly on static GitHub Pages deployments until Supabase env vars are added.
+ */
+export async function submitAppointmentRequest(
+  payload: AppointmentRequestPayload
+): Promise<SubmissionResult> {
+  const submittedAt = new Date().toISOString();
+  const referenceId = `RR-${Date.now().toString(36).toUpperCase()}`;
+
+  if (!isSupabaseConfigured) {
+    return {
+      mode: 'static-fallback',
+      referenceId,
+      submittedAt,
+    };
+  }
+
+  await insertAppointmentRequestToSupabase(payload);
 
   return {
     mode: 'supabase',
-    referenceId: `RR-${Date.now().toString(36).toUpperCase()}`,
+    referenceId,
     submittedAt,
   };
 }

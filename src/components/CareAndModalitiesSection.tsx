@@ -41,7 +41,7 @@ export function CareAndModalitiesSection() {
               <br />
               Clear plans.
               <br />
-              Lasting relief.
+              Guided recovery.
             </h2>
             <p>
               Starting physiotherapy should feel good. Begin with a friendly conversation, a clear
@@ -81,9 +81,9 @@ export function CareAndModalitiesSection() {
             <div className="welcome-offer__eyebrow">02 / 10 Therapeutic Modalities</div>
             <HandHeart size={24} strokeWidth={1.5} style={{ marginBottom: '14px', color: 'var(--espresso)' }} aria-hidden="true" />
             <h3>
-              Proven techniques.
+              Evidence-based care.
               <br />
-              Tailored relief.
+              Tailored plans.
             </h3>
 
             <div

@@ -12,11 +12,37 @@ import {
 import { CLINIC_INFO, REHAB_PILLARS } from '../data/clinicData';
 import { useAccessibleFormSync } from '../hooks/useAccessibleFormSync';
 import {
-  isSupabaseConfigured,
+  isOnlineBookingConfigured,
   submitAppointmentRequest,
+  type AppointmentRequestPayload,
   type PreferredTime,
   type SubmissionResult,
-} from '../lib/supabase';
+} from '../lib/appointmentSubmission';
+
+function buildAppointmentMailtoHref(
+  payload: AppointmentRequestPayload,
+  referenceId?: string
+): string {
+  const subject = encodeURIComponent(
+    `Appointment Request — ${payload.service} (${payload.preferred_time})`
+  );
+  const lines = [
+    'Hello Rophe Rehab,',
+    '',
+    'I would like to request a physiotherapy appointment:',
+    ...(referenceId ? [`- Reference: ${referenceId}`] : []),
+    `- Name: ${payload.full_name}`,
+    `- Phone: ${payload.phone}`,
+    `- Email: ${payload.email}`,
+    `- Service: ${payload.service}`,
+    `- Preferred Time: ${payload.preferred_time}`,
+    `- WSIB / Direct Insurance Billing: ${payload.wsib_or_insurance ? 'Yes' : 'No'}`,
+    ...(payload.notes ? [`- Notes: ${payload.notes}`] : []),
+    '',
+    'Thank you!',
+  ];
+  return `mailto:${CLINIC_INFO.email}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 interface BookingAndLocationSectionProps {
   selectedService: string;
@@ -70,6 +96,7 @@ export function BookingAndLocationSection({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitError(null);
+    setSubmission(null);
 
     if (honeypot.trim().length > 0) {
       return;
@@ -101,6 +128,7 @@ export function BookingAndLocationSection({
       setFullName('');
       setPhone('');
       setEmail('');
+      setPreferredTime('Morning');
       setNotes('');
       setWsibOrInsurance(false);
       form.reset();
@@ -115,13 +143,19 @@ export function BookingAndLocationSection({
     }
   };
 
-  const mailtoSubject = encodeURIComponent(
-    `Appointment Request — ${selectedService} (${preferredTime})`
-  );
-  const mailtoBody = encodeURIComponent(
-    `Hello Rophe Rehab,\n\nI would like to request a physiotherapy appointment:\n- Service: ${selectedService}\n- Preferred Time: ${preferredTime}\n- WSIB / Direct Insurance Billing: ${
-      wsibOrInsurance ? 'Yes' : 'No'
-    }\n\nThank you!`
+  const currentPayload: AppointmentRequestPayload = {
+    full_name: fullName.trim() || 'Patient',
+    phone: phone.trim() || 'Not provided',
+    email: email.trim() || 'Not provided',
+    service: selectedService,
+    preferred_time: preferredTime,
+    wsib_or_insurance: wsibOrInsurance,
+    notes: notes.trim() || undefined,
+  };
+
+  const fallbackMailtoHref = buildAppointmentMailtoHref(
+    submission?.payload ?? currentPayload,
+    submission?.referenceId
   );
 
   return (
@@ -332,37 +366,39 @@ export function BookingAndLocationSection({
 
               {submitError && (
                 <div className="form-status form-status--error" role="alert">
-                  <strong>Submission could not be completed:</strong> {submitError}
+                  <strong>Submission could not be completed:</strong> {submitError}{' '}
+                  <span>
+                    You can also{' '}
+                    <a href={fallbackMailtoHref}>email {CLINIC_INFO.email}</a> or call{' '}
+                    <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phoneDisplay}</a>.
+                  </span>
                 </div>
               )}
 
               {submission && (
                 <div className="form-status form-status--success" role="status">
                   <strong>
-                    {submission.mode === 'supabase'
+                    {submission.mode !== 'static-fallback'
                       ? 'Appointment request received!'
                       : 'Request prepared for our clinic team!'}
                   </strong>{' '}
                   Reference: <code>{submission.referenceId}</code>.{' '}
-                  {submission.mode === 'supabase' ? (
+                  {submission.mode !== 'static-fallback' ? (
                     <span>
                       Our Belleville reception desk will contact you shortly to confirm your
                       time slot.
                     </span>
                   ) : (
                     <span>
-                      Direct online database storage is ready for Supabase connection. To send
-                      your details right away, you can{' '}
-                      <a href={`mailto:${CLINIC_INFO.email}?subject=${mailtoSubject}&body=${mailtoBody}`}>
-                        email {CLINIC_INFO.email}
-                      </a>{' '}
-                      or call <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phoneDisplay}</a>.
+                      To send your completed details right away, click{' '}
+                      <a href={fallbackMailtoHref}>email {CLINIC_INFO.email}</a> or call{' '}
+                      <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phoneDisplay}</a>.
                     </span>
                   )}
                 </div>
               )}
 
-              {!isSupabaseConfigured && !submission && (
+              {!isOnlineBookingConfigured && !submission && (
                 <p className="hint" style={{ marginTop: '12px', marginBottom: 0 }}>
                   Prefer to book by phone? Call{' '}
                   <a href={CLINIC_INFO.phoneHref}>

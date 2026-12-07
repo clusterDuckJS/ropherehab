@@ -87,7 +87,7 @@ export const REHAB_PILLARS: RehabPillar[] = [
     id: 'injury-rehabilitation',
     number: '01',
     title: 'Injury Rehabilitation',
-    description: 'Workplace, sports, and daily injury recovery restoring full mobility.',
+    description: 'Workplace, sports, and daily injury rehabilitation focused on restoring mobility.',
     longDescription:
       'Focused, one-on-one rehabilitation for WSIB workplace injuries, athletic sprains, and everyday strains—building strength safely back to full activity.',
     tags: ['WSIB Injuries', 'Sports Sprains', 'Return-to-Work'],
@@ -102,9 +102,9 @@ export const REHAB_PILLARS: RehabPillar[] = [
     id: 'pain-management',
     number: '02',
     title: 'Pain Management',
-    description: 'Targeted acute and chronic musculoskeletal pain relief plans.',
+    description: 'Targeted acute and chronic musculoskeletal pain management plans.',
     longDescription:
-      'Root-cause clinical assessment paired with McKenzie manual therapy, Gunn IMS / dry needling, and gentle modalities to relieve stubborn neck, back, and joint pain.',
+      'Root-cause clinical assessment paired with McKenzie manual therapy, Gunn IMS / dry needling, and gentle modalities to help manage and reduce stubborn neck, back, and joint pain.',
     tags: ['Back & Neck', 'Gunn IMS', 'Manual Relief'],
     image: {
       src: './images/pain-management-care.jpg',
@@ -164,7 +164,7 @@ export const REHAB_PILLARS: RehabPillar[] = [
     title: 'Male & Female Pelvic Health',
     description: 'Private, compassionate pelvic floor physiotherapy for all genders.',
     longDescription:
-      'Discreet, one-on-one pelvic floor rehabilitation in private treatment rooms—supporting core stability, continence, pre/post-natal recovery, and pelvic pain relief.',
+      'Discreet, one-on-one pelvic floor rehabilitation in private treatment rooms—supporting core stability, continence, pre/post-natal recovery, and pelvic pain management.',
     tags: ['Private Suites', 'All Genders', 'Core Stability'],
     image: {
       src: './images/pelvic-health-care.jpg',
@@ -228,7 +228,8 @@ export const THERAPEUTIC_MODALITIES: TherapeuticModality[] = [
     id: 'gunn-ims',
     name: 'Gunn IMS / Dry Needling',
     category: 'Manual & Needling',
-    description: 'Releases deep myofascial trigger points and tension.',
+    description:
+      'Performed by a registered physiotherapist trained and rostered with the College of Physiotherapists of Ontario to target deep myofascial trigger points.',
   },
   {
     id: 'kinesio-taping',
@@ -309,11 +310,11 @@ export const PATIENT_REVIEWS: PatientReview[] = [
     id: 'sambhu-s',
     initial: 'S',
     patientName: 'Sambhu S.',
-    headline: '8-year hamstring & calf injury resolved in 5 visits',
+    headline: 'Attentive care for a long-standing hamstring & calf injury',
     quote:
-      'After living with a persistent hamstring and calf injury for eight years, Therapist John Joy found the root cause and resolved it in five focused visits.',
+      'After living with a persistent hamstring and calf injury for eight years, Physiotherapist John Joy took the time to assess the root cause and guide a focused recovery plan.',
     rating: 5,
-    visitContext: 'Verified Patient • Therapist John Joy',
+    visitContext: 'Verified Patient • Physiotherapist John Joy',
   },
   {
     id: 'mathew-e',
@@ -323,7 +324,7 @@ export const PATIENT_REVIEWS: PatientReview[] = [
     quote:
       'John Joy provides genuinely unhurried, one-on-one sessions and even makes thoughtful follow-up calls between appointments to check how I am progressing.',
     rating: 5,
-    visitContext: 'Verified Patient • Therapist John Joy',
+    visitContext: 'Verified Patient • Physiotherapist John Joy',
   },
   {
     id: 'vera-lamb-pressick',

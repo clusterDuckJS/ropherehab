@@ -3,7 +3,7 @@ import { ArrowUpRight, Clock, Heart, MessageCircle, Sparkles } from 'lucide-reac
 const CLINIC_VALUES = [
   { icon: Heart, text: 'No judgment' },
   { icon: MessageCircle, text: 'Real conversations' },
-  { icon: Sparkles, text: 'Proven modalities' },
+  { icon: Sparkles, text: 'Evidence-based care' },
   { icon: Clock, text: 'Your pace, always' },
 ];
 
@@ -25,7 +25,7 @@ export function PeopleSection() {
           <span className="eyebrow eyebrow--light">Good People. Thoughtful Physiotherapy.</span>
 
           <h2>
-            Your therapist.
+            Your physiotherapist.
             <br />
             Your neighbor.
             <br />

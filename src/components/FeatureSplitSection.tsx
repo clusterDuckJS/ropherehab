@@ -14,7 +14,7 @@ export function FeatureSplitSection() {
           />
           <div className="feature-shade" aria-hidden="true" />
 
-          <span className="feature-top">A gentle touch. Proven techniques.</span>
+          <span className="feature-top">A gentle touch. Evidence-based techniques.</span>
 
           <div className="feature-bottom">
             <div>
@@ -34,7 +34,7 @@ export function FeatureSplitSection() {
         <a href="#book-appointment" className="feature-window">
           <img
             src="./images/sunrise-family-mobility.jpg"
-            alt="Father carrying daughter across a sunlit field representing pain-free movement"
+            alt="Father carrying daughter across a sunlit field representing comfortable, active movement"
             width={1920}
             height={1128}
             loading="lazy"
@@ -48,7 +48,7 @@ export function FeatureSplitSection() {
               <h3>
                 Come as you are.
                 <br />
-                Move without pain.
+                Move with comfort.
               </h3>
               <p>Morning &amp; evening appointments</p>
             </div>

@@ -23,6 +23,16 @@ npm run preview
 3. The included workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically builds `dist/` and deploys to GitHub Pages on every push to `main`.
 4. `vite.config.ts` uses `base: './'`, so assets and the SVG logo work cleanly on both `https://<username>.github.io/<repo>/` and a custom domain like `https://ropherehab.ca/`.
 
+## Email Appointment Delivery (Web3Forms / Formspree)
+
+The **Request Appointment** form supports direct email delivery to `info@ropherehab.ca` on static GitHub Pages without a backend:
+
+1. Create a free access key at [web3forms.com](https://web3forms.com/#start) using `info@ropherehab.ca` (or create a form at [formspree.io](https://formspree.io)).
+2. In GitHub **Settings → Secrets and variables → Actions**, add a repository Variable (or Secret):
+   - `VITE_WEB3FORMS_ACCESS_KEY` (your Web3Forms access key), **or**
+   - `VITE_FORMSPREE_ENDPOINT` (e.g. `https://formspree.io/f/your_form_id`)
+3. Re-run the GitHub Pages workflow (or push to `main`).
+
 ## Future Supabase Integration
 
 1. Create a free project at [supabase.com](https://supabase.com).
